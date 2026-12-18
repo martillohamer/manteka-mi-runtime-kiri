@@ -2,7 +2,9 @@ param(
     [Parameter(Position = 0)]
     [string]$Command = "help",
     [Parameter(Position = 1)]
-    [string]$Arg = ""
+    [string]$Arg = "",
+    [Parameter(Position = 2)]
+    [string]$Arg2 = ""
 )
 
 $RepoRoot   = "C:\Users\astur\Desktop\mi-runtime"
@@ -136,6 +138,78 @@ function Invoke-ProfileAction {
     Write-Host ""
 }
 
+function Invoke-Logs {
+    param([string]$Container, [string]$Tail = "80")
+    Write-Banner
+    if (-not $Container) {
+        Write-Host "  Uso: manteka logs <contenedor> [lineas]" -ForegroundColor Yellow
+        Write-Host ""
+        return
+    }
+    $n = 80
+    if ($Tail -match '^\d+$') { $n = [int]$Tail }
+    Write-Host "  Logs de '$Container' (ultimas $n lineas)..." -ForegroundColor Green
+    docker logs --tail $n $Container
+    Write-Host ""
+}
+
+function Invoke-Restore {
+    param([string]$ZipArg)
+    Write-Banner
+    $snapRoot = Join-Path $RepoRoot "snapshots"
+    if (-not $ZipArg) {
+        if (-not (Test-Path $snapRoot)) {
+            Write-Host "  [!!] No existe la carpeta snapshots/." -ForegroundColor Red
+            return
+        }
+        $latest = Get-ChildItem $snapRoot -Filter "*.zip" | Sort-Object LastWriteTime -Descending | Select-Object -First 1
+        if (-not $latest) {
+            Write-Host "  [!!] No hay snapshots .zip disponibles." -ForegroundColor Red
+            return
+        }
+        $ZipArg = $latest.FullName
+    } elseif (-not (Test-Path $ZipArg)) {
+        $candidate = Join-Path $snapRoot $ZipArg
+        if (Test-Path $candidate) { $ZipArg = $candidate }
+        else {
+            Write-Host "  [!!] No se encuentra el zip: $ZipArg" -ForegroundColor Red
+            return
+        }
+    }
+
+    $stamp = Get-Date -Format "yyyyMMdd-HHmmss"
+    $stage = Join-Path $env:TEMP "manteka-restore-$stamp"
+    Expand-Archive -Path $ZipArg -DestinationPath $stage -Force
+
+    $stateFile = Join-Path $stage "state.json"
+    if (Test-Path $stateFile) {
+        $st = Get-Content $stateFile -Raw -Encoding UTF8 | ConvertFrom-Json
+        Write-Host "  Snapshot   : $ZipArg" -ForegroundColor Cyan
+        Write-Host "  Creado     : $($st.created_at)" -ForegroundColor Cyan
+        Write-Host "  Contexto   : $($st.docker_context)" -ForegroundColor Cyan
+        Write-Host "  BOM es.json: $($st.es_json_has_bom)" -ForegroundColor Cyan
+    }
+
+    $dstRestore = Join-Path $snapRoot "_restored\$stamp"
+    New-Item -ItemType Directory -Path $dstRestore -Force | Out-Null
+    Copy-Item (Join-Path $stage "*") -Destination $dstRestore -Recurse -Force
+
+    $ans = Read-Host "  Sobrescribir docs/scripts/es.json en el repo desde este snapshot? (s/N)"
+    if ($ans.ToLower() -eq "s") {
+        foreach ($rel in @("README.md","HANDOFF.md","ARCHITECTURE.md","CHANGELOG.md","scripts\manteka.ps1","scripts\latveria-hud.ps1","crates\kiri\src\ui\lang\es.json")) {
+            $src = Join-Path $stage $rel
+            if (Test-Path $src) {
+                Copy-Item $src (Join-Path $RepoRoot $rel) -Force
+                Write-Host "    [RESTORED] $rel" -ForegroundColor Green
+            }
+        }
+    } else {
+        Write-Host "  Extraccion segura guardada en: $dstRestore" -ForegroundColor DarkGreen
+    }
+    Remove-Item $stage -Recurse -Force
+    Write-Host ""
+}
+
 function Invoke-Prune {
     param([string]$Flag)
     Write-Banner
@@ -225,12 +299,15 @@ function Invoke-Snapshot {
     Write-Host "  [OK] Snapshot exportado: $zipPath ($kb KB)" -ForegroundColor Green
     Write-Host ""
 }
+
 switch ($Command.ToLower()) {
     "status"   { Show-Status }
     "doctor"   { Show-Doctor }
     "profiles" { Show-Profiles }
     "up"       { Invoke-ProfileAction -Action "up" -Name $Arg }
     "down"     { Invoke-ProfileAction -Action "down" -Name $Arg }
+    "logs"     { Invoke-Logs -Container $Arg -Tail $Arg2 }
+    "restore"  { Invoke-Restore -ZipArg $Arg }
     "prune"    { Invoke-Prune -Flag $Arg }
     "snapshot" { Invoke-Snapshot }
     "launch"   {
@@ -245,13 +322,17 @@ switch ($Command.ToLower()) {
         Write-Banner
         Write-Host "  Uso: manteka <comando>" -ForegroundColor Green
         Write-Host ""
-        Write-Host "    status     Estado de la UI, named pipe, contexto Docker y contenedores"
-        Write-Host "    doctor     Diagnostico de salud (release, pipe, es.json sin BOM, WSL2)"
-        Write-Host "    profiles   Lista los perfiles de contenedores disponibles"
-        Write-Host "    up <p>     Arranca todos los contenedores de un perfil"
-        Write-Host "    down <p>   Detiene todos los contenedores de un perfil"
-        Write-Host "    launch     Arranca kiri-win.exe (--release) desde cualquier carpeta"
-        Write-Host "    help       Muestra esta ayuda"
+        Write-Host "    status      Estado de la UI, named pipe, contexto Docker y contenedores"
+        Write-Host "    doctor      Diagnostico de salud (release, pipe, es.json sin BOM, WSL2)"
+        Write-Host "    profiles    Lista los perfiles de contenedores disponibles"
+        Write-Host "    up <p>      Arranca todos los contenedores de un perfil"
+        Write-Host "    down <p>    Detiene todos los contenedores de un perfil"
+        Write-Host "    logs <c>    Muestra ultimas lineas de logs de un contenedor"
+        Write-Host "    restore [z] Inspecciona y restaura un snapshot .zip (o el ultimo)"
+        Write-Host "    prune       Limpia imagenes huerfanas (usa 'manteka prune -f' sin prompt)"
+        Write-Host "    snapshot    Exporta un .zip portable con docs, scripts, es.json y state.json"
+        Write-Host "    launch      Arranca kiri-win.exe (--release) desde cualquier carpeta"
+        Write-Host "    help        Muestra esta ayuda"
         Write-Host ""
     }
 }
