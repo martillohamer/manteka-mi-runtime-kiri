@@ -1,4 +1,4 @@
-<!doctype html>
+﻿<!doctype html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
@@ -6,10 +6,10 @@
 <title>Kiri Setup</title>
 <style>
 :root{
-  --bg:#0F1419; --rail:#131920; --surface:#171E26; --sunk:#0B0F13; --line:#26303A; --line-2:#1B232C; --stroke:#3A4652;
+  --bg:#050806; --rail:#080E0A; --surface:#0B140E; --sunk:#040705; --line:#1E3326; --line-2:#111F16; --stroke:#2E4F3B;
   --ink:#F6F2EA; --text-2:#C9CDD2; --muted:#9AA3AE;
-  --ember:#E0B420; --lid:#F2CF5B; --ember-text:#E8C04A; --ember-deep:#CC9A0C;
-  --moss:#5CC99A; --bad:#F28B82; --primary:#0D6EFD; --primary-hover:#0B5ED7;
+  --ember:#00E676; --lid:#34D399; --ember-text:#00E676; --ember-deep:#059669;
+  --moss:#00E676; --bad:#F87171; --primary:#00E676; --primary-hover:#34D399;
   --f-text:"Segoe UI Variable Text","Segoe UI",system-ui,sans-serif;
   --f-display:"Segoe UI Variable Display","Segoe UI",sans-serif;
   --f-mono:"Cascadia Mono",Consolas,monospace;
@@ -90,7 +90,7 @@ h1.l{font-size:36px}
    foot with Continue stay. */
 main.lang{gap:14px;padding-bottom:20px}
 .lhead{position:relative;overflow:hidden;flex:none;max-width:720px;padding:20px 24px 18px;border-radius:16px;border:1px solid var(--line);
-  background:radial-gradient(120% 140% at 0% 0%,color-mix(in srgb,var(--ember) 16%,transparent),transparent 55%),radial-gradient(120% 140% at 100% 100%,rgba(59,130,246,.16),transparent 60%),var(--rail)}
+  background:radial-gradient(120% 140% at 0% 0%,color-mix(in srgb,var(--ember) 16%,transparent),transparent 55%),radial-gradient(120% 140% at 100% 100%,rgba(0,230,118,.16),transparent 60%),var(--rail)}
 .lcloud{position:absolute;inset:0;pointer-events:none;opacity:.06}
 .lcloud span{position:absolute;white-space:nowrap;font:700 1em var(--f-display);color:var(--ink)}
 .lhello{position:relative;font:750 42px/1.1 var(--f-display);letter-spacing:-.5px;color:var(--ink);animation:lhello .25s ease}
@@ -138,7 +138,7 @@ main.lang{gap:14px;padding-bottom:20px}
 .btn:focus-visible{outline-offset:3px;border-radius:6px}
 
 /* welcome size block */
-.size{border-radius:18px;background:radial-gradient(80% 120% at 20% 50%,rgba(224,180,32,.12),rgba(224,180,32,0) 70%),var(--surface);border:1px solid var(--line);padding:32px 36px;display:flex;align-items:center;gap:28px}
+.size{border-radius:18px;background:radial-gradient(80% 120% at 20% 50%,rgba(0,230,118,.12),rgba(0,230,118,0) 70%),var(--surface);border:1px solid var(--line);padding:32px 36px;display:flex;align-items:center;gap:28px}
 .size svg{flex:none}
 .size-t{display:flex;flex-direction:column;gap:8px;min-width:0}
 .size-n{font:600 clamp(44px,6vw,72px)/1 var(--f-mono);letter-spacing:-.02em}
@@ -187,17 +187,17 @@ main.center .err{width:min(640px,100%)}
 .opts{flex:1 0 auto;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
 .opt{position:relative;display:flex;flex-direction:column;border-radius:18px;background:var(--surface);border:2px solid var(--line);overflow:hidden;cursor:pointer;transition:border-color .15s,box-shadow .15s}
 .opt:hover{border-color:var(--stroke)}
-.opt:has(input:checked){border-color:var(--ember);box-shadow:0 0 0 6px rgba(224,180,32,.08)}
+.opt:has(input:checked){border-color:var(--ember);box-shadow:0 0 0 6px rgba(0,230,118,.08)}
 .opt:has(input:focus-visible){outline:2px solid var(--lid);outline-offset:4px}
 .opt-art{height:168px;flex:none;background:var(--rail);border-bottom:1px solid var(--line)}
-.opt:has(input:checked) .opt-art{background:radial-gradient(120% 90% at 60% 40%,rgba(224,180,32,.16),rgba(224,180,32,0) 60%),var(--rail)}
+.opt:has(input:checked) .opt-art{background:radial-gradient(120% 90% at 60% 40%,rgba(0,230,118,.16),rgba(0,230,118,0) 60%),var(--rail)}
 .opt-art svg{display:block;width:100%;height:100%}
 .opt-b{flex:1;display:flex;flex-direction:column;gap:14px;padding:20px 22px 22px}
 .opt-h{display:flex;align-items:center;gap:10px}
 .opt-h input{width:18px;height:18px;margin:0;accent-color:var(--ember);flex:none}
 .opt-h input:focus-visible{outline:none}
 .opt-n{font:700 22px/1.2 var(--f-display)}
-.badge{margin-inline-start:auto;padding:3px 10px;border-radius:9999px;background:var(--ember);color:#1A1400;font-size:12px;font-weight:600}
+.badge{margin-inline-start:auto;padding:3px 10px;border-radius:9999px;background:var(--ember);color:#050806;font-size:12px;font-weight:600}
 .opt-p{margin:0;font-size:14px;line-height:1.5;color:var(--text-2)}
 .facts{margin:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 16px}
 .facts dt{font-size:12px;color:var(--muted)}
@@ -267,6 +267,69 @@ main.choose .foot{position:sticky;bottom:-24px;margin-bottom:-24px;padding:14px 
 @font-face{font-family:"Kiri Arabic";src:local("Segoe UI"),local("GeezaPro");unicode-range:U+0600-06FF,U+0750-077F,U+08A0-08FF,U+FB50-FDFF,U+FE70-FEFF}
 @font-face{font-family:"Kiri Arabic";font-weight:600 900;src:local("Segoe UI Semibold"),local("Segoe UI Bold"),local("GeezaPro-Bold");unicode-range:U+0600-06FF,U+0750-077F,U+08A0-08FF,U+FB50-FDFF,U+FE70-FEFF}
 [lang|=ar]{--f-mono:"Kiri Arabic","Cascadia Mono",Consolas,monospace}
+/* === MANTEKA.RUNTIME // DOOMSDAY SETUP THEME === */
+:root {
+  --bg: #050806 !important;
+  --side: #080e0a !important;
+  --panel: #0b140e !important;
+  --raised: #111f16 !important;
+  --line: #1e3326 !important;
+  --text: #f1f5f9 !important;
+  --muted: #94a3b8 !important;
+  --blue: #00e676 !important;
+  --accent: #00e676 !important;
+  --sun: #00e676 !important;
+  --yellow: #00e676 !important;
+}
+body {
+  background: #050806 !important;
+  background-image: radial-gradient(circle at 85% 0%, rgba(0, 230, 118, 0.08), transparent 45%) !important;
+}
+button.primary, .btn.primary, button[type="submit"], #next, .next, .primary {
+  background: #00e676 !important;
+  color: #050806 !important;
+  border-color: #00e676 !important;
+  font-weight: 700 !important;
+  box-shadow: 0 0 14px rgba(0, 230, 118, 0.25) !important;
+}
+button.primary:hover, .btn.primary:hover, .primary:hover {
+  background: #34d399 !important;
+  box-shadow: 0 0 20px rgba(0, 230, 118, 0.4) !important;
+}
+input:focus, input:focus-visible, .search:focus-within, .row.selected, .chosen, .selected {
+  border-color: #00e676 !important;
+  box-shadow: 0 0 0 1px rgba(0, 230, 118, 0.35), 0 0 12px rgba(0, 230, 118, 0.14) !important;
+}
+/* === DOOMSDAY REFINEMENT (Mockup Reference) === */
+:root {
+  --amber: #00e676 !important;
+  --gold: #00e676 !important;
+  --warn: #00e676 !important;
+  --line-strong: #047857 !important;
+}
+.step.now .num, .step.active .num, .step.current .num {
+  background: #00e676 !important;
+  color: #050806 !important;
+  border-color: #00e676 !important;
+  box-shadow: 0 0 12px rgba(0, 230, 118, 0.35) !important;
+}
+.hero, .lang-hero, .banner {
+  background: linear-gradient(135deg, #07120c 0%, #0b1b13 60%, #09130f 100%) !important;
+  border: 1px solid rgba(0, 230, 118, 0.35) !important;
+  box-shadow: inset 0 0 24px rgba(0, 230, 118, 0.08) !important;
+}
+.brand::after {
+  content: "// DOOMSDAY PROTOCOL";
+  display: block;
+  font-size: 9px;
+  letter-spacing: 1.5px;
+  color: #34d399;
+  font-family: ui-monospace, monospace;
+  margin-top: 2px;
+}
+/* === DOOMSDAY RAIL & BRAND FIT === */
+.brand { font-size: 16px !important; letter-spacing: 0.6px !important; overflow: hidden; }
+aside, .rail { overflow-x: hidden !important; }
 </style>
 </head>
 <body>
@@ -274,7 +337,7 @@ main.choose .foot{position:sticky;bottom:-24px;margin-bottom:-24px;padding:14px 
   <aside class="rail" aria-label="Setup steps">
     <div class="brand">
       <svg viewBox="0 0 64 64" width="36" height="36" aria-hidden="true" focusable="false"><defs><clipPath id="su-rail"><rect x="22" y="12" width="34" height="40" rx="10"/></clipPath></defs><g transform="translate(6 0) skewX(-10)"><rect x="22" y="12" width="34" height="40" rx="10" fill="#E0B420"/><rect x="10" y="0" width="60" height="21.5" fill="#F2CF5B" clip-path="url(#su-rail)"/><ellipse cx="41.5" cy="29" rx="3.1" ry="3.6" fill="#0F1419"/><ellipse cx="50.5" cy="29" rx="3.1" ry="3.6" fill="#0F1419"/></g><g fill="#F6F2EA"><rect x="5" y="21.5" width="13" height="5" rx="2.5"/><rect x="1" y="32" width="15" height="5" rx="2.5"/><rect x="7" y="42.5" width="7" height="5" rx="2.5"/></g></svg>
-      <span>Kiri</span>
+      <span>MANTEKA.RUNTIME</span>
     </div>
     <ol class="steps" id="steps"></ol>
     <p class="rail-foot" id="railFoot" hidden></p>
@@ -570,7 +633,7 @@ function trn(n, one, other, vars) { var s = isOne(n) ? one : other, v = { n: n }
           ERR + '<div class="foot">' + CANCEL + '</div>' };
 
       case 'engine': return { cls: '', html:
-        hero(ART.engine, tr("Step 3 of 5"), tr("Starting Kiri’s engine"), tr("The part that runs your containers, inside {linux}.", { linux: esc(linuxName(s.linux, true)) })) +
+        hero(ART.engine, tr("Step 3 of 5"), tr("Starting MANTEKA.RUNTIME engine"), tr("The part that runs your containers, inside {linux}.", { linux: esc(linuxName(s.linux, true)) })) +
         '<section class="card tight" aria-label="' + tr("Progress") + '">' + PROG + TASKS + LOG(true) + '</section>' +
         ERR + '<div class="foot">' + CANCEL + '</div>' };
 
@@ -617,7 +680,7 @@ function trn(n, one, other, vars) { var s = isOne(n) ? one : other, v = { n: n }
       { t: tr("Windows Subsystem for Linux"), f: '', c: step === 'wsl' ? tr("Installing") + (pct ? ' · ' + pct : '') : step === 'restart' ? tr("Needs a restart") : tr("Now"), d: tr("Installed") },
       { t: step === 'choose' ? tr("Choose a Linux") : 'Linux', f: step === 'restart' ? tr("After the restart") : tr("Choose and install"),
         c: step === 'choose' ? tr("Now") : s.linux === 'ubuntu' ? ('Ubuntu · ' + (s.existingUbuntu ? '' : tr("downloading") + ' ') + pct).trim() : ln + (pct ? ' · ' + pct : ''), d: s.linux ? ln : '' },
-      { t: tr("Kiri’s engine"), f: tr("Runs your containers"), c: tr("Starting"), d: tr("Running") },
+      { t: tr("MANTEKA.RUNTIME engine"), f: tr("Runs your containers"), c: tr("Starting"), d: tr("Running") },
       { t: tr("Docker tools"), f: 'docker, Compose, buildx', c: tasks.length ? tr("{done} of {total}", { done: nDone, total: tasks.length }) : tr("Now"), d: '' },
       { t: tr("Ready"), f: tr("docker run, from any terminal"), c: '', d: '' }
     ];
@@ -630,7 +693,7 @@ function trn(n, one, other, vars) { var s = isOne(n) ? one : other, v = { n: n }
     }).join('');
     var steps = document.getElementById('steps');
     if (steps.innerHTML !== html) steps.innerHTML = html;
-    var foot = { welcome: tr("Kiri sets itself up for your Windows account only."), wsl: tr("Keep using your PC meanwhile."), choose: tr("Step 2 of 5. Nothing else on this PC changes: Kiri sets itself up for your Windows account only.") }[step];
+    var foot = { welcome: tr("MANTEKA.RUNTIME sets itself up for your Windows account only."), wsl: tr("Keep using your PC meanwhile."), choose: tr("Step 2 of 5. Nothing else on this PC changes: MANTEKA.RUNTIME sets itself up for your Windows account only.") }[step];
     var rf = document.getElementById('railFoot');
     rf.hidden = !foot; setText(rf, foot || '');
   }
