@@ -11,12 +11,12 @@
   --blue: #0D6EFD; --blue-hover: #0B5ED7; --blue-active: #0A58CA; --blue-light: #6EA8FE;
   --moss: #3FB68B; --sun: #FFC23D; --red: #DC3545;
   /* The same hues as small text, at 4.5:1 or better on the panels. */
-  --moss-text: #3FB68B; --sun-text: #FFC23D; --red-text: #F87171;
+  --moss-text: #00E676; --sun-text: #F59E0B; --red-text: #F87171;
   /* External: a share another computer on the account runs. */
   --ext: #A78BFA; --ext-text: #C4B5FD;
   --bg: #050806; --side: #080E0A; --panel: #0B140E; --raised: #111F16; --line: #1E3326;
-  --text: #F2F0EB; --muted: #98A1AC; --faint: #66707C;
-  --row-hover: rgba(255, 255, 255, .035);
+  --text: #F1F5F9; --muted: #94A3B8; --faint: #64748B;
+  --row-hover: rgba(0, 230, 118, .055);
   --ui-font: -apple-system, BlinkMacSystemFont, "SF Pro Text", "PingFang SC", "Microsoft YaHei UI", "Noto Sans CJK SC", sans-serif;
   --mono-font: ui-monospace, "SF Mono", Menlo, monospace;
   font: var(--fs)/1.4 var(--ui-font);
@@ -2864,8 +2864,42 @@ tr.usb-more > td { padding: 0; background: var(--panel); }
 [dir=rtl] .run-tip::after { transform: translateY(-50%) rotate(-135deg); }
 /* The same for arrows that are characters: Containers › web, a group's ▸, host → container. */
 [dir=rtl] :is(.crumb > span[aria-hidden], .sh-chev, tr.group .chev, .ctx-flow .arr, .port-row .arrow, .wn-arrow) { display: inline-block; transform: scaleX(-1); }
+/* === MANTEKA.RUNTIME // DOOMSDAY PROTOCOL OVERRIDE === */
+:root:not([data-theme="light"]) {
+  --blue: #00e676;
+  --blue-text: #34d399;
+}
+:root:not([data-theme="light"]) body {
+  background-image: radial-gradient(circle at 85% 0%, rgba(0, 230, 118, 0.06), transparent 45%);
+}
+:root:not([data-theme="light"]) tr.row.chosen {
+  box-shadow: inset 2px 0 0 #00e676;
+}
+:root:not([data-theme="light"]) .card:hover,
+:root:not([data-theme="light"]) button:focus-visible,
+:root:not([data-theme="light"]) input:focus-visible {
+  border-color: #00e676;
+  box-shadow: 0 0 0 1px rgba(0, 230, 118, 0.35), 0 0 14px rgba(0, 230, 118, 0.14);
+}
 </style>
-<style>/*XTERM_CSS*/</style>
+<style>/*XTERM_CSS*//* === MANTEKA.RUNTIME // DOOMSDAY PROTOCOL OVERRIDE === */
+:root:not([data-theme="light"]) {
+  --blue: #00e676;
+  --blue-text: #34d399;
+}
+:root:not([data-theme="light"]) body {
+  background-image: radial-gradient(circle at 85% 0%, rgba(0, 230, 118, 0.06), transparent 45%);
+}
+:root:not([data-theme="light"]) tr.row.chosen {
+  box-shadow: inset 2px 0 0 #00e676;
+}
+:root:not([data-theme="light"]) .card:hover,
+:root:not([data-theme="light"]) button:focus-visible,
+:root:not([data-theme="light"]) input:focus-visible {
+  border-color: #00e676;
+  box-shadow: 0 0 0 1px rgba(0, 230, 118, 0.35), 0 0 14px rgba(0, 230, 118, 0.14);
+}
+</style>
 </head>
 <body data-vm="stopped">
 
@@ -3136,7 +3170,24 @@ const SCRIPT_FONTS = {
 const cjkFonts = () => (RTL.test(LANG) ? AR_FONTS : "") + (SCRIPT_FONTS[LANG] || "") + (CJK_FONTS[LANG] || CJK_FONTS["zh-Hans"]);
 /* A word in a language of its own (the language step's tiles, Settings' list)
    in that language's fonts, whatever the window's language. */
-document.head.insertAdjacentHTML("beforeend", `<style>${Object.entries({ ...CJK_FONTS, ar: AR_FONTS, fa: AR_FONTS, ckb: AR_FONTS, ...SCRIPT_FONTS }).map(([id, f]) => `[lang|=${id}]:not(html) { font-family: var(--ui-base), ${f}sans-serif; }`).join("\n")}</style>`);
+document.head.insertAdjacentHTML("beforeend", `<style>${Object.entries({ ...CJK_FONTS, ar: AR_FONTS, fa: AR_FONTS, ckb: AR_FONTS, ...SCRIPT_FONTS }).map(([id, f]) => `[lang|=${id}]:not(html) { font-family: var(--ui-base), ${f}sans-serif; }`).join("\n")}/* === MANTEKA.RUNTIME // DOOMSDAY PROTOCOL OVERRIDE === */
+:root:not([data-theme="light"]) {
+  --blue: #00e676;
+  --blue-text: #34d399;
+}
+:root:not([data-theme="light"]) body {
+  background-image: radial-gradient(circle at 85% 0%, rgba(0, 230, 118, 0.06), transparent 45%);
+}
+:root:not([data-theme="light"]) tr.row.chosen {
+  box-shadow: inset 2px 0 0 #00e676;
+}
+:root:not([data-theme="light"]) .card:hover,
+:root:not([data-theme="light"]) button:focus-visible,
+:root:not([data-theme="light"]) input:focus-visible {
+  border-color: #00e676;
+  box-shadow: 0 0 0 1px rgba(0, 230, 118, 0.35), 0 0 14px rgba(0, 230, 118, 0.14);
+}
+</style>`);
 /* A count's words: `one` or `other` by the language's own plural rule (French
    and Portuguese say "0 conteneur", English "0 containers"); {n} is the count
    unless vars say. */
