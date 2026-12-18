@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 300" width="100%" height="300">
+  <defs>
+    <radialGradient id="aura" cx="50%" cy="50%" r="60%">
+      <stop offset="0%" stop-color="#00e676" stop-opacity="0.24">
+        <animate attributeName="stop-opacity" values="0.16;0.34;0.16" dur="5s" repeatCount="indefinite" />
+      </stop>
+      <stop offset="55%" stop-color="#00a846" stop-opacity="0.06" />
+      <stop offset="100%" stop-color="#050806" stop-opacity="0" />
+    </radialGradient>
+    <linearGradient id="beam" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#00e676" stop-opacity="0" />
+      <stop offset="50%" stop-color="#69f0ae" stop-opacity="0.9" />
+      <stop offset="100%" stop-color="#00e676" stop-opacity="0" />
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="300" rx="14" fill="#050806" />
+  <rect x="2" y="2" width="1196" height="296" rx="12" fill="url(#aura)" stroke="#1f3329" stroke-width="2" />
+  <g stroke="#00e676" stroke-opacity="0.07" stroke-width="1">
+    <line x1="0" y1="60" x2="1200" y2="60" />
+    <line x1="0" y1="120" x2="1200" y2="120" />
+    <line x1="0" y1="180" x2="1200" y2="180" />
+    <line x1="0" y1="240" x2="1200" y2="240" />
+  </g>
+  <rect x="-300" y="0" width="300" height="300" fill="url(#beam)" opacity="0.09">
+    <animate attributeName="x" from="-300" to="1200" dur="6s" repeatCount="indefinite" />
+  </rect>
+  <path d="M24 54 V24 H54 M1146 24 H1176 V54 M24 246 V276 H54 M1146 276 H1176 V246" fill="none" stroke="#00e676" stroke-width="3" stroke-linecap="square">
+    <animate attributeName="stroke-opacity" values="0.5;1;0.5" dur="3.5s" repeatCount="indefinite" />
+  </path>
+  <text x="600" y="88" text-anchor="middle" fill="#00e676" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="700" letter-spacing="6">LATVERIA ENGINEERING  //  DOOMSDAY EDITION</text>
+  <text x="600" y="168" text-anchor="middle" fill="#e8fff3" font-family="Segoe UI, Arial, sans-serif" font-size="68" font-weight="900" letter-spacing="5">MANTEKA<tspan fill="#00e676">.</tspan>RUNTIME</text>
+  <rect x="340" y="192" width="520" height="3" rx="2" fill="#00e676" fill-opacity="0.35" />
+  <rect x="340" y="192" width="140" height="3" rx="2" fill="#69f0ae">
+    <animate attributeName="x" values="340;720;340" dur="4s" repeatCount="indefinite" />
+  </rect>
+  <text x="600" y="236" text-anchor="middle" fill="#8fb3a0" font-family="Segoe UI, Arial, sans-serif" font-size="19" letter-spacing="2">Runtime de contenedores ultraligero para Windows &amp; WSL2 · Obsidiana #050806 · Doom Green #00E676</text>
+</svg>
