@@ -34,3 +34,6 @@ __pycache__/
 # Compiled local binaries
 contrib/windows/kiri
 contrib/windows/kiri-init
+
+snapshots/
+

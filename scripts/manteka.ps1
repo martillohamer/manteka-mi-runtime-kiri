@@ -136,12 +136,103 @@ function Invoke-ProfileAction {
     Write-Host ""
 }
 
+function Invoke-Prune {
+    param([string]$Flag)
+    Write-Banner
+    Write-Host "  Buscando imagenes huerfanas (dangling)..." -ForegroundColor Green
+    $dangling = @()
+    try {
+        $dangling = @(docker images -f "dangling=true" -q 2>$null)
+    } catch {
+        Write-Host "  [!!] No se pudo consultar docker images." -ForegroundColor Red
+        return
+    }
+
+    if ($dangling.Count -eq 0) {
+        Write-Host "  [OK] Sin imagenes huerfanas que limpiar." -ForegroundColor Green
+        Write-Host ""
+        return
+    }
+
+    Write-Host "  Encontradas $($dangling.Count) imagen(es) huerfana(s)." -ForegroundColor Yellow
+    if ($Flag -ne "--force" -and $Flag -ne "-f") {
+        $ans = Read-Host "  Confirmar eliminacion con 'docker image prune -f'? (s/N)"
+        if ($ans.ToLower() -ne "s") {
+            Write-Host "  Cancelado." -ForegroundColor DarkGray
+            Write-Host ""
+            return
+        }
+    }
+    docker image prune -f
+    Write-Host ""
+}
+
+function Invoke-Snapshot {
+    Write-Banner
+    $snapRoot = Join-Path $RepoRoot "snapshots"
+    New-Item -ItemType Directory -Path $snapRoot -Force | Out-Null
+
+    $stamp = Get-Date -Format "yyyyMMdd-HHmmss"
+    $stage = Join-Path $env:TEMP "manteka-snap-$stamp"
+    New-Item -ItemType Directory -Path $stage -Force | Out-Null
+
+    $filesToCopy = @(
+        "README.md",
+        "HANDOFF.md",
+        "ARCHITECTURE.md",
+        "CHANGELOG.md",
+        "scripts\manteka.ps1",
+        "scripts\latveria-hud.ps1",
+        "crates\kiri\src\ui\lang\es.json"
+    )
+
+    foreach ($rel in $filesToCopy) {
+        $src = Join-Path $RepoRoot $rel
+        if (Test-Path $src) {
+            $dst = Join-Path $stage $rel
+            New-Item -ItemType Directory -Path (Split-Path $dst) -Force | Out-Null
+            Copy-Item $src $dst -Force
+        }
+    }
+
+    $ctx = "desconocido"
+    try { $ctx = (docker context show 2>$null).Trim() } catch {}
+    $psNames = @()
+    try { $psNames = @(docker ps -a --format "{{.Names}}" 2>$null) } catch {}
+
+    $esBom = $false
+    if (Test-Path $EsJson) {
+        $b = [System.IO.File]::ReadAllBytes($EsJson)
+        $esBom = ($b.Length -ge 3 -and $b[0] -eq 0xEF -and $b[1] -eq 0xBB -and $b[2] -eq 0xBF)
+    }
+
+    $stateObj = [ordered]@{
+        created_at       = (Get-Date -Format "o")
+        repo_root        = $RepoRoot
+        docker_context   = $ctx
+        es_json_has_bom  = $esBom
+        profiles         = $Profiles
+        containers_all   = $psNames
+    }
+    $stateJson = $stateObj | ConvertTo-Json -Depth 5
+    [System.IO.File]::WriteAllText((Join-Path $stage "state.json"), $stateJson, (New-Object System.Text.UTF8Encoding($false)))
+
+    $zipPath = Join-Path $snapRoot "manteka-snapshot-$stamp.zip"
+    Compress-Archive -Path (Join-Path $stage "*") -DestinationPath $zipPath -Force
+    Remove-Item $stage -Recurse -Force
+
+    $kb = [math]::Round((Get-Item $zipPath).Length / 1KB, 1)
+    Write-Host "  [OK] Snapshot exportado: $zipPath ($kb KB)" -ForegroundColor Green
+    Write-Host ""
+}
 switch ($Command.ToLower()) {
     "status"   { Show-Status }
     "doctor"   { Show-Doctor }
     "profiles" { Show-Profiles }
     "up"       { Invoke-ProfileAction -Action "up" -Name $Arg }
     "down"     { Invoke-ProfileAction -Action "down" -Name $Arg }
+    "prune"    { Invoke-Prune -Flag $Arg }
+    "snapshot" { Invoke-Snapshot }
     "launch"   {
         if (Test-Path $ExeRelease) {
             Write-Host "  Lanzando MANTEKA.RUNTIME (--release)..." -ForegroundColor Green
