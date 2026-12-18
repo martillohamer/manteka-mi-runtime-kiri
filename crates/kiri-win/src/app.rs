@@ -1,4 +1,4 @@
-//! Kiri's window on Windows: the Mac app's own page
+﻿//! Kiri's window on Windows: the Mac app's own page
 //! (crates/kiri/src/ui/index.html) in WebView2, and Kiri's icon in the
 //! notification area. Closing the window hides it and Kiri keeps serving
 //! from the tray, as the Mac app stays in the menu bar.
@@ -625,7 +625,7 @@ pub fn run(show: bool, setup: bool, on_message: impl Fn(String) + 'static, on_tr
         let scale = |v: i32| v * GetDpiForSystem() as i32 / 96;
         let (sw, sh) = (GetSystemMetrics(SM_CXSCREEN), GetSystemMetrics(SM_CYSCREEN));
         let (w, h) = (scale(1280).min(sw * 9 / 10), scale(840).min(sh * 9 / 10));
-        let hwnd = CreateWindowExW(WINDOW_EX_STYLE(0), CLASS, w!("Kiri"), WS_OVERLAPPEDWINDOW, (sw - w) / 2, (sh - h) / 2, w, h, None, None, Some(instance.into()), None)?;
+        let hwnd = CreateWindowExW(WINDOW_EX_STYLE(0), CLASS, w!("MANTEKA.RUNTIME"), WS_OVERLAPPEDWINDOW, (sw - w) / 2, (sh - h) / 2, w, h, None, None, Some(instance.into()), None)?;
         let flag = windows::core::BOOL::from(windows_dark());
         let _ = DwmSetWindowAttribute(hwnd, DWMWA_USE_IMMERSIVE_DARK_MODE, (&raw const flag).cast(), std::mem::size_of_val(&flag) as u32);
         hwnd
@@ -771,7 +771,7 @@ fn tray(hwnd: HWND, icon: Option<HICON>, op: windows::Win32::UI::Shell::NOTIFY_I
     if let Some(i) = icon {
         nid.hIcon = i;
     }
-    for (d, s) in nid.szTip.iter_mut().zip("Kiri".encode_utf16()) {
+    for (d, s) in nid.szTip.iter_mut().zip("MANTEKA.RUNTIME".encode_utf16()) {
         *d = s;
     }
     // SAFETY: a filled-in NOTIFYICONDATAW for our window.

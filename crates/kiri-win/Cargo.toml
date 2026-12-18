@@ -1,6 +1,6 @@
-[package]
+﻿[package]
 name = "kiri-win"
-description = "Kiri's Windows side: the Docker API on a named pipe, carried into WSL2, and Kiri's window"
+description = "MANTEKA.RUNTIME Windows side: Doomsday Rust container runtime, Docker API pipe, and WebView2 HUD"
 version.workspace = true
 edition.workspace = true
 license.workspace = true
