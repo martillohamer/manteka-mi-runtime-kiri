@@ -29,6 +29,18 @@
 
 ---
 
+## Interfaz Doomsday Edition
+
+<div align="center">
+
+<img src="./assets/ui-modal.png" alt="MANTEKA.RUNTIME — Interfaz Doomsday Edition en Español" width="90%" />
+
+<sub>Consola nativa en Español · Identidad visual Obsidiana `#050806` + Latveria Steel + Doom Green `#00E676`</sub>
+
+</div>
+
+---
+
 ## Arranque rápido (Windows + PowerShell)
 
 ```powershell
