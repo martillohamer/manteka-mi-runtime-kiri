@@ -50,3 +50,16 @@ cargo build -p kiri-win
 # Ejecutar MANTEKA.RUNTIME
 .\target\debug\kiri-win.exe
 ```
+---
+
+## Herramientas Doomsday (CLI & HUD)
+
+* **CLI manteka (scripts/manteka.ps1):** status, doctor, profiles, up/down, prune, snapshot y launch.
+* **Latveria HUD (scripts/latveria-hud.ps1):** widget WPF TopMost (#050806 / #00E676) con Abrir Kiri y Sync.
+
+```powershell
+manteka doctor
+manteka profiles
+manteka snapshot
+Start-Process powershell -ArgumentList '-STA -WindowStyle Hidden -ExecutionPolicy Bypass -File .\scripts\latveria-hud.ps1'
+```
