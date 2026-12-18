@@ -1,4 +1,4 @@
-﻿<!doctype html>
+<!doctype html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
@@ -8,7 +8,7 @@
 <style>
 /* Kiri window. Hand-written, no framework: only the rules this page uses. */
 :root {
-  --blue: #0D6EFD; --blue-hover: #0B5ED7; --blue-active: #0A58CA; --blue-light: #6EA8FE;
+  --blue: #00E676; --blue-hover: #00C853; --blue-active: #00A846; --blue-light: #69F0AE;
   --moss: #3FB68B; --sun: #FFC23D; --red: #DC3545;
   /* The same hues as small text, at 4.5:1 or better on the panels. */
   --moss-text: #00E676; --sun-text: #F59E0B; --red-text: #F87171;
@@ -824,7 +824,7 @@ tr.warnrow .name > div:last-child { min-width: 0; } tr.warnrow :is(.wtitle, .sub
 .plan .cmp-run { margin: 0 14px 8px; font: var(--fs-small)/1.5 var(--mono-font); color: var(--muted); white-space: pre-wrap; max-height: 120px; overflow: auto; }
 .plan .foot { padding: 10px 14px; border-top: 1px solid var(--line); color: var(--faint); font-size: var(--fs-small); }
 /* Logs */
-.cmp-logs { font: var(--fs-small)/1.65 var(--mono-font); background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 10px 12px; height: 440px; overflow: auto; direction: ltr; --c0: #6EA8FE; --c1: #3FB68B; --c2: #A78BFA; --c3: #E0A060; --c4: #F87171; }
+.cmp-logs { font: var(--fs-small)/1.65 var(--mono-font); background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 10px 12px; height: 440px; overflow: auto; direction: ltr; --c0: #69F0AE; --c1: #3FB68B; --c2: #A78BFA; --c3: #E0A060; --c4: #F87171; }
 .cmp-logs .svc { display: inline-block; min-width: 80px; max-width: 240px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; vertical-align: bottom; font-weight: 600; margin-inline-end: 8px; } .cmp-logs .t { color: var(--faint); margin-inline-end: 8px; }
 .dhead .kbadge { inset-inline-end: -3px; bottom: -3px; }
 /* A digest in a name: set back, short; the whole one in its title. */
@@ -2311,7 +2311,7 @@ nav .sh-globes .g { box-shadow: 0 0 0 1.5px var(--side); background: color-mix(i
        padding: 7px 10px; border-radius: 7px; background: #2B323B; color: #F2F0EB; font-size: var(--fs-small); line-height: 1.4; box-shadow: 0 6px 18px rgb(0 0 0 / .45); pointer-events: none; }
 .tipwrap:hover .tip, .tipwrap:focus-within .tip { display: block; }
 .tip::before { content: ""; position: absolute; inset-inline-start: 22px; top: -4px; width: 8px; height: 8px; transform: rotate(45deg); background: #2B323B; }
-.tip .mono { font-size: var(--fs-small); color: #6EA8FE; }
+.tip .mono { font-size: var(--fs-small); color: #69F0AE; }
 .tip .w { color: #C4B5FD; font-weight: 600; }
 .tip .h { color: #98A1AC; }
 
@@ -3400,7 +3400,7 @@ const copyBtn = (value, what) => `<button class="copy" data-copy="${esc(value)}"
 /* Settings: the fonts and text size, applied to the whole window. */
 const prefs = { font: "System", mono: "System Mono", scale: 1, tab: "appearance", theme: "dark", accent: "blue" };
 /* Accents; Kiri's own blue first. */
-const ACCENTS = [["blue", "Blue", "#0D6EFD"], ["purple", "Purple", "#8C6EF5"], ["orange", "Orange", "#F58228"], ["teal", "Teal", "#14B4A5"], ["pink", "Pink", "#EC408C"], ["green", "Green", "#28AA5A"]];
+const ACCENTS = [["blue", "Blue", "#00E676"], ["purple", "Purple", "#8C6EF5"], ["orange", "Orange", "#F58228"], ["teal", "Teal", "#14B4A5"], ["pink", "Pink", "#EC408C"], ["green", "Green", "#28AA5A"]];
 /* i18n */ void [tr("Blue"), tr("Purple"), tr("Orange"), tr("Teal"), tr("Pink"), tr("Green")];
 const darkNow = () => prefs.theme === "dark" || (prefs.theme !== "light" && matchMedia("(prefers-color-scheme: dark)").matches);
 matchMedia("(prefers-color-scheme: dark)").addEventListener("change", () => { applyPrefs(); themeBtn(); if (ui.view === "settings") render(); });
@@ -14556,7 +14556,7 @@ function htFind(open = true) {
   if (open) { const i = f.querySelector("input"); i.focus(); i.select(); }
   else { htPane()?.search?.clearDecorations(); htQ(".htcount").textContent = ""; htPane()?.term?.focus(); }
 }
-const HT_DECO = { matchBackground: "#6EA8FE55", activeMatchBackground: "#FFC23D", matchOverviewRuler: "#6EA8FE", activeMatchColorOverviewRuler: "#FFC23D" };
+const HT_DECO = { matchBackground: "#69F0AE55", activeMatchBackground: "#FFC23D", matchOverviewRuler: "#69F0AE", activeMatchColorOverviewRuler: "#FFC23D" };
 function htFindGo(back) {
   const s = htPane()?.search, q = htQ(".htfind input").value;
   ht.findQ = q;

@@ -30,3 +30,7 @@ CLAUDE.md
 CLAUDE.local.md
 .claude/
 __pycache__/
+
+# Compiled local binaries
+contrib/windows/kiri
+contrib/windows/kiri-init
