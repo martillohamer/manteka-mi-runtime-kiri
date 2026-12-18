@@ -1,31 +1,31 @@
 ﻿<div align="center">
 
-<img src="./brand/manteka-hero.svg" alt="MANTEKA.RUNTIME Hero Banner" width="100%"/>
+<img src="./brand/manteka-hero.svg" alt="MANTEKA.RUNTIME Doomsday Banner" width="100%"/>
 
 <br/>
 
-### Lightweight Rust Container Runtime &amp; Wonderland Cyberpunk HUD
+### Lightweight Rust Container Runtime &amp; Doomsday Telemetry HUD
 
-**Signature by [@martillohamer](https://github.com/martillohamer) — Built for instant container startup, razor-sharp telemetry, and zero Docker Desktop bloat.**
+**Signature by [@martillohamer](https://github.com/martillohamer) — Built for absolute control, instant container startup, and zero Docker Desktop bloat.**
 
 <p>
-  <img src="https://img.shields.io/badge/RUST-1.91%2B-00f5d4?style=for-the-badge&logo=rust&logoColor=white&labelColor=0b0d17" alt="Rust"/>
-  <img src="https://img.shields.io/badge/API-DOCKER_ENGINE-a855f7?style=for-the-badge&logo=docker&logoColor=white&labelColor=0b0d17" alt="Docker API"/>
-  <img src="https://img.shields.io/badge/ENGINE-RUST_NATIVE-f72585?style=for-the-badge&labelColor=0b0d17" alt="Engine"/>
-  <img src="https://img.shields.io/badge/BRANCH-MAIN-fb7185?style=for-the-badge&labelColor=0b0d17" alt="Branch"/>
-  <img src="https://img.shields.io/badge/LICENSE-APACHE--2.0-fee440?style=for-the-badge&labelColor=0b0d17" alt="License"/>
+  <img src="https://img.shields.io/badge/RUST-1.91%2B-00e676?style=for-the-badge&logo=rust&logoColor=black&labelColor=050806" alt="Rust"/>
+  <img src="https://img.shields.io/badge/API-DOCKER_ENGINE-10b981?style=for-the-badge&logo=docker&logoColor=white&labelColor=050806" alt="Docker API"/>
+  <img src="https://img.shields.io/badge/PROTOCOL-DOOMSDAY-64748b?style=for-the-badge&labelColor=050806" alt="Protocol"/>
+  <img src="https://img.shields.io/badge/BRANCH-MAIN-047857?style=for-the-badge&labelColor=050806" alt="Branch"/>
+  <img src="https://img.shields.io/badge/LICENSE-APACHE--2.0-f59e0b?style=for-the-badge&labelColor=050806" alt="License"/>
 </p>
 
 </div>
 
-> **WONDERLAND TELEMETRY STANDARD:** Replace heavy desktop container bloat with a native Rust daemon — ultra-fast container startup (`~2.5ms` via Docker API), minimal idle footprint (`~15MB`), and automatic sleep after `60s` of inactivity, while keeping existing OCI images and local workflows intact.
+> **DOOMSDAY TELEMETRY STANDARD:** Replace heavy desktop container bloat with a native Rust daemon — ultra-fast container startup (`~2.5ms` via Docker API), minimal idle footprint (`~15MB`), and automatic sleep after `60s` of inactivity, while keeping existing OCI images and local workflows intact.
 
 ---
 
 ## Architecture Pipeline
 
 <p align="center">
-  <img src="./brand/manteka-pipeline.svg" alt="MANTEKA.RUNTIME Architecture Pipeline" width="100%"/>
+  <img src="./brand/manteka-pipeline.svg" alt="MANTEKA.RUNTIME Doomsday Pipeline" width="100%"/>
 </p>
 
 ---
